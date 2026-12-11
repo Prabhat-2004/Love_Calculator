@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Love Calculator ❤️</title>
+
+    <style>
+
+        /* RESET */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 3D BACKGROUND */
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+
+            background: linear-gradient(
+                135deg,
+                #16002b,
+                #65004f,
+                #c2185b,
+                #ff4d88
+            );
+
+            overflow-x: hidden;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        /* ANIMATION SCENE */
+
+        .scene {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            perspective: 1000px;
+        }
+
+        /* FLOATING HEARTS */
+
+        .floating-heart {
+            position: absolute;
+            bottom: -100px;
+            color: white;
+
+            text-shadow:
+                0 0 15px #ff2d75,
+                0 0 30px #ff2d75;
+
+            animation: float3D 12s infinite ease-in;
+            opacity: 0;
+        }
+
+        .floating-heart:nth-child(1) {
+            left: 5%;
+            font-size: 35px;
+        }
+
+        .floating-heart:nth-child(2) {
+            left: 20%;
+            font-size: 55px;
+            animation-delay: 2s;
+        }
+
+        .floating-heart:nth-child(3) {
+            left: 40%;
+            font-size: 30px;
+            animation-delay: 4s;
+        }
+
+        .floating-heart:nth-child(4) {
+            left: 60%;
+            font-size: 50px;
+            animation-delay: 1s;
+        }
+
+        .floating-heart:nth-child(5) {
+            left: 80%;
+            font-size: 40px;
+            animation-delay: 3s;
+        }
+
+        .floating-heart:nth-child(6) {
+            left: 95%;
+            font-size: 60px;
+            animation-delay: 5s;
+        }
+
+        @keyframes float3D {
+
+            0% {
+                transform: translate3d(0, 0, -200px)
+                           rotateY(0deg) scale(0.5);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: translate3d(-60px, -50vh, 100px)
+                           rotateY(180deg) scale(1.3);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate3d(60px, -110vh, -100px)
+                           rotateY(360deg) scale(0.7);
+                opacity: 0;
+            }
+        }
+
+        /* GLOWING PARTICLES */
+
+        .particle {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+
+            background: white;
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 15px white,
+                0 0 30px #ff69b4;
+
+            animation: sparkle 3s infinite alternate;
+        }
+
+        .particle:nth-child(7) {
+            top: 20%;
+            left: 15%;
+        }
+
+        .particle:nth-child(8) {
+            top: 70%;
+            left: 85%;
+            animation-delay: 1s;
+        }
+
+        .particle:nth-child(9) {
+            top: 40%;
+            left: 75%;
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(10) {
+            top: 85%;
+            left: 30%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes sparkle {
+
+            from {
+                transform: scale(0.5);
+                opacity: 0.2;
+            }
+
+            to {
+                transform: scale(1.8);
+                opacity: 1;
+            }
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            position: relative;
+            z-index: 2;
+
+            background: rgba(255, 255, 255, 0.95);
+
+            width: 100%;
+            max-width: 450px;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            text-align: center;
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 105, 180, 0.5);
+
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(40px) rotateX(10deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        /* HEADING */
+
+        h1 {
+            color: #ff3366;
+            margin-bottom: 10px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 15px;
+        }
+
+        .main-heart {
+            font-size: 65px;
+            margin: 20px;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* INPUT FIELDS */
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+
+            border: 2px solid #ffb6c8;
+            border-radius: 12px;
+
+            font-size: 16px;
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #ff3366;
+
+            box-shadow:
+                0 0 12px rgba(255, 51, 102, 0.3);
+        }
+
+        /* BUTTON */
+
+        button {
+            width: 100%;
+            padding: 15px;
+
+            margin-top: 15px;
+
+            background: linear-gradient(
+                135deg,
+                #ff3366,
+                #d4145a
+            );
+
+            color: white;
+
+            border: none;
+            border-radius: 12px;
+
+            font-size: 18px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-4px) scale(1.02);
+
+            box-shadow:
+                0 8px 20px rgba(255, 51, 102, 0.4);
+        }
+
+        /* RESULT */
+
+        .result {
+            margin-top: 25px;
+            color: #ff3366;
+
+            animation: appear 0.8s ease;
+        }
+
+        .percentage {
+            font-size: 55px;
+            font-weight: bold;
+            margin: 15px;
+
+            text-shadow:
+                0 0 15px rgba(255, 51, 102, 0.3);
+        }
+
+        /* QUOTE */
+
+        .quote {
+            margin-top: 20px;
+            padding: 18px;
+
+            background: #fff0f5;
+
+            border-radius: 15px;
+
+            color: #b30047;
+
+            line-height: 1.7;
+        }
+
+        .quote p {
+            margin-top: 8px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            margin-top: 25px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 480px) {
+
+            .container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .percentage {
+                font-size: 45px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- 3D ANIMATED BACKGROUND -->
+
+    <div class="scene">
+
+        <span class="floating-heart">❤️</span>
+        <span class="floating-heart">💗</span>
+        <span class="floating-heart">💕</span>
+        <span class="floating-heart">💖</span>
+        <span class="floating-heart">💘</span>
+        <span class="floating-heart">💝</span>
+
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+
+    </div>
+
+
+    <!-- LOVE CALCULATOR -->
+
+    <div class="container">
+
+        <h1>Love Calculator ❤️</h1>
+
+        <p class="subtitle">
+            Discover Your Love Compatibility
+        </p>
+
+        <div class="main-heart">
+            💑
+        </div>
+
+
+        <!-- INPUT FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="boy"
+                placeholder="Enter Boy's Name"
+                value="{{ boy }}"
+                required
+            >
+
+            <input
+                type="text"
+                name="girl"
+                placeholder="Enter Girl's Name"
+                value="{{ girl }}"
+                required
+            >
+
+            <button type="submit">
+                Calculate Love ❤️
+            </button>
+
+        </form>
+
+
+        <!-- RESULT SECTION -->
+
+        {% if result is not None %}
+
+            <div class="result">
+
+                <h2>
+                    {{ boy }} ❤️ {{ girl }}
+                </h2>
+
+                <div class="percentage">
+                    {{ result }}%
+                </div>
+
+                <h3>
+
+                    {% if result >= 80 %}
+
+                        Perfect Love Match! 💖
+
+                    {% elif result >= 60 %}
+
+                        Great Chemistry! 💕
+
+                    {% elif result >= 40 %}
+
+                        Good Friendship! 😊
+
+                    {% else %}
+
+                        Keep Spreading Love! ❤️
+
+                    {% endif %}
+
+                </h3>
+
+
+                <!-- LOVE QUOTE -->
+
+                <div class="quote">
+
+                    <strong>
+                        Love Quote of the Moment 💌
+                    </strong>
+
+                    <p>
+                        {{ quote }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+            Made with ❤️ for Love
+        </div>
+
+    </div>
+
+</body>
+
+</html>

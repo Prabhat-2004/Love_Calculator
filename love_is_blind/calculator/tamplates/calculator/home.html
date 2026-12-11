@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Love Calculator ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #ff3366;
+            margin-bottom: 10px;
+        }
+
+        .heart {
+            font-size: 65px;
+            margin: 20px;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 2px solid #ffb6c8;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ff3366;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #ff3366;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e6004c;
+        }
+
+        .result {
+            margin-top: 25px;
+            color: #ff3366;
+        }
+
+        .percentage {
+            font-size: 50px;
+            font-weight: bold;
+            margin: 15px;
+        }
+
+        .quote {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff0f5;
+            border-radius: 10px;
+            color: #b30047;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: gray;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Love Calculator ❤️</h1>
+
+        <p>Discover Your Love Compatibility</p>
+
+        <div class="heart">💑</div>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="boy"
+                placeholder="Enter Boy's Name"
+                value="{{ boy }}"
+                required
+            >
+
+            <input
+                type="text"
+                name="girl"
+                placeholder="Enter Girl's Name"
+                value="{{ girl }}"
+                required
+            >
+
+            <button type="submit">
+                Calculate Love ❤️
+            </button>
+
+        </form>
+
+        {% if result is not None %}
+
+            <div class="result">
+
+                <h2>{{ boy }} ❤️ {{ girl }}</h2>
+
+                <div class="percentage">
+                    {{ result }}%
+                </div>
+
+                <h3>
+                    {% if result >= 80 %}
+                        Perfect Love Match! 💖
+                    {% elif result >= 60 %}
+                        Great Chemistry! 💕
+                    {% elif result >= 40 %}
+                        Good Friendship! 😊
+                    {% else %}
+                        Keep Spreading Love! ❤️
+                    {% endif %}
+                </h3>
+
+                <div class="quote">
+                    <strong>Love Quote of the Moment</strong>
+                    <p>{{ quote }}</p>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        <div class="footer">
+            Made with ❤️ for Love
+        </div>
+
+    </div>
+
+</body>
+</html>
+
